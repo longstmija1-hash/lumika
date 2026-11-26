@@ -134,6 +134,103 @@
 .direction-school .direction-hint {
   color: #6b8776;
 }
+.direction-bridge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 28px;
+  padding: 14px 16px 14px 22px;
+  border: 1px solid #e4d8f0;
+  border-radius: 18px;
+  background: #f7f3fb;
+}
+.direction-bridge p {
+  margin: 0;
+  color: #7b6a8c;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.direction-bridge strong {
+  display: block;
+  margin-top: 2px;
+  color: #2f2540;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.direction-bridge > div {
+  display: flex;
+  flex-shrink: 0;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: #ece4f4;
+}
+.direction-bridge a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 14px;
+  border-radius: 11px;
+  color: #6d5c80;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.direction-bridge a[aria-current="page"] {
+  background: #fff;
+  color: #713ed1;
+  box-shadow: 0 4px 14px #50307d14;
+}
+.direction-bridge a:hover:not([aria-current="page"]) {
+  color: #4d3b63;
+}
+.direction-bridge-school {
+  border-color: #d5e3da;
+  background: #f3f8f4;
+}
+.direction-bridge-school > div {
+  background: #e3eee6;
+}
+.direction-bridge-school a[aria-current="page"] {
+  color: #2f6d52;
+}
+@media (max-width: 700px) {
+  .direction-bridge {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+  }
+  .direction-bridge > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .direction-bridge a {
+    justify-content: center;
+  }
+}
+@media (max-width: 480px) {
+  .direction-bridge > div {
+    grid-template-columns: 1fr;
+  }
+}
+.studio .direction-bridge-wide {
+  width: min(1450px, calc(100% - 64px));
+  margin: 8px auto 28px;
+}
+@media (max-width: 1300px) {
+  .studio .direction-bridge-wide {
+    width: calc(100% - 56px);
+  }
+}
+@media (max-width: 900px) {
+  .studio .direction-bridge-wide {
+    width: calc(100% - 36px);
+  }
+}
 @media (min-width: 1700px) {
   .direction-inner {
     width: min(1560px, calc(100% - 160px));

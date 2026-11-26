@@ -6,6 +6,7 @@ import Link from "next/link";
 import {
   ArrowUpRight,
   ArrowRight,
+  Binary,
   Braces,
   Check,
   Calculator,
@@ -24,14 +25,20 @@ import {
 } from "lucide-react";
 import { trackFunnel } from "../../lib/funnelAnalytics";
 import "../../components/CourseRoadmap.css";
-import DirectionSwitch from "../../components/DirectionSwitch";
+import DirectionSwitch, {
+  DirectionBridge,
+} from "../../components/DirectionSwitch";
 import LeadForm from "../../components/landing/LeadForm";
 import {
   CONTACT_PHONE,
   CONTACT_PHONE_HREF,
   TEACHERS,
 } from "../../data/landingContent";
-import { SERVICE_LEVELS, LESSON_PACKAGES } from "../../data/lessonPackages";
+import {
+  BASE_LESSON_PRICE,
+  LESSON_PACKAGES,
+  SERVICE_LEVELS,
+} from "../../data/lessonPackages";
 import "../studio.css";
 import "../studio-polish.css";
 import "./school.css";
@@ -86,6 +93,14 @@ const subjects = [
     text: "Грамматика, лексика, письмо и аудирование. Добавляем разговорную практику и разбираем экзаменационные форматы.",
     tags: ["Speaking & listening", "Grammar & writing"],
   },
+  {
+    name: "Информатика",
+    icon: Binary,
+    sign: "1 байт = 8 бит",
+    caption: "Алгоритмы, логика и код",
+    text: "Системы счисления, логика, алгоритмы и программирование. Разбираем задачи ОГЭ и ЕГЭ и учимся решать их на Python.",
+    tags: ["ОГЭ и ЕГЭ", "Задачи на Python"],
+  },
 ];
 const goals = [
   "Подтянуть знания",
@@ -103,23 +118,23 @@ const faq = [
   ],
   [
     "Чем подготовка к экзамену отличается от школьной программы?",
-    "В школьной программе разбираем текущие темы и пробелы. В подготовке к ОГЭ или ЕГЭ добавляем работу с форматом заданий, критериями ответа и разбором пробных вариантов.",
+    "В школьной программе разбираем текущие темы и пробелы. В подготовке к ОГЭ или ЕГЭ добавляем работу с форматом заданий по базе ФИПИ, критериями ответа и разбором пробных вариантов.",
   ],
   [
     "Как проходят занятия?",
-    "Онлайн с преподавателем. Разбираем тему, решаем задачи, обсуждаем ошибки и закрепляем материал. Для занятий нужен компьютер или ноутбук, интернет и микрофон.",
+    "Онлайн, по 60 минут, в нашем виртуальном классе с интерактивной доской. Разбираем тему, решаем задачи, обсуждаем ошибки и закрепляем материал. Для занятий нужен компьютер или ноутбук, интернет и микрофон.",
   ],
   [
     "Как родитель узнает о прогрессе?",
-    "Через обратную связь: что уже получается, какие темы требуют практики и над чем работаем дальше. На знакомстве обсудим удобный формат общения.",
+    "За учеником закреплён ментор: он вручную проверяет домашние задания, следит за регулярностью занятий и каждую неделю отчитывается родителям. В кабинете родителя видны проверенные работы, комментарии, посещаемость и прогноз баллов.",
   ],
   [
     "Как выбрать пакет занятий?",
-    "Ориентируемся на задачу: отдельная тема, пробелы за четверть или подготовка к экзамену. Цены и пакеты ниже взяты из текущей программы Люмики; окончательный план и условия согласуем до оплаты.",
+    "Ориентируемся на задачу: отдельная тема, пробелы за четверть или подготовка к экзамену. Разовое занятие стоит 1 600 ₽, в пакетах — от 1 520 до 1 300 ₽ за занятие. Оплата напрямую школе, без банковских кредитов.",
   ],
   [
     "Можно совмещать школьные предметы и программирование?",
-    "Да. Это два направления одной школы. Для программирования есть отдельная страница: переключатель сверху всегда поможет вернуться. Совместную нагрузку обсудим на консультации.",
+    "Да. Логика, программирование и школьные предметы — направления одной школы. Для логики и программирования есть отдельная страница: переключатель сверху всегда поможет вернуться. Совместную нагрузку обсудим на консультации.",
   ],
 ];
 function Button({
@@ -158,16 +173,15 @@ export default function SchoolPage() {
     [subject, setSubject] = useState("Математика"),
     [grade, setGrade] = useState("9"),
     [goal, setGoal] = useState(goals[0]),
-    [level, setLevel] = useState("standard"),
     [count, setCount] = useState(8),
     [success, setSuccess] = useState(false);
-  const selected =
-    LESSON_PACKAGES[level].find((p) => p.count === count) ||
-    LESSON_PACKAGES[level][0];
-  const tier = SERVICE_LEVELS.find((t) => t.id === level);
+  const packages = LESSON_PACKAGES.standard;
+  const selected = packages.find((p) => p.count === count) || packages[0];
+  const tier = SERVICE_LEVELS[0];
   const teacher = TEACHERS.find((t) => t.name === "Николай К.");
   const program = `Школа и экзамены · ${subject} · ${grade} класс · ${goal} · ${count} занятий`;
   const money = (n) => new Intl.NumberFormat("ru-RU").format(n);
+  const packageLabel = `${count} занятий · ${money(selected.current)} ₽`;
   const chooseSubject = (name) => {
     setSubject(name);
     trackFunnel("course_select", name);
@@ -269,7 +283,8 @@ export default function SchoolPage() {
           <div>
             <MessageCircle />
             <span>
-              <strong>И остаёмся на связи</strong>Обсуждаем успехи и трудности.
+              <strong>И остаёмся на связи</strong>Ментор каждую неделю пишет
+              родителям.
             </span>
           </div>
         </div>
@@ -277,7 +292,7 @@ export default function SchoolPage() {
           <div className="section-heading">
             <div>
               <span className="eyebrow">
-                ШЕСТЬ ПРЕДМЕТОВ. ОДИН ПОНЯТНЫЙ ПОДХОД.
+                СЕМЬ ПРЕДМЕТОВ. ОДИН ПОНЯТНЫЙ ПОДХОД.
               </span>
               <h2>
                 Уверенность начинается
@@ -322,6 +337,7 @@ export default function SchoolPage() {
             ))}
           </div>
         </section>
+        <DirectionBridge active="school" />
         <section id="school-finder" className="section school-finder reveal">
           <div>
             <span className="eyebrow">НЕ БОЛЬШЕ ЗАНЯТИЙ. БОЛЬШЕ ЯСНОСТИ.</span>
@@ -441,7 +457,7 @@ export default function SchoolPage() {
               </span>
               <span className="orbit-person person-two">
                 <Compass />
-                Куратор
+                Ментор
               </span>
               <span className="orbit-person person-three">
                 <MessageCircle />
@@ -464,7 +480,7 @@ export default function SchoolPage() {
                 [
                   "03",
                   "Закрепляем и сверяемся",
-                  "Практикуемся между занятиями, получаем обратную связь и корректируем план.",
+                  "Ментор вручную проверяет домашние задания, а родитель каждую неделю получает отчёт. По нему корректируем план.",
                 ],
               ].map(([n, title, text]) => (
                 <div key={n}>
@@ -522,7 +538,7 @@ export default function SchoolPage() {
         <section id="school-pricing" className="section section-space reveal">
           <div className="section-heading">
             <div>
-              <span className="eyebrow">ФОРМАТ ПОД ВАШУ ЗАДАЧУ</span>
+              <span className="eyebrow">ПАКЕТ ПОД ВАШУ ЗАДАЧУ</span>
               <h2>
                 Понятные условия.
                 <br />
@@ -530,38 +546,40 @@ export default function SchoolPage() {
               </h2>
             </div>
             <p>
-              Форматы и пакеты из программы Люмики. До оплаты обсудим нагрузку,
-              расписание и условия занятий.
+              Каждое занятие — 60 минут с преподавателем, а ментор рядом весь
+              пакет. Чем больше занятий, тем ниже цена одного.
             </p>
           </div>
           <div className="school-pricing-grid">
             <div className="school-tiers">
-              {SERVICE_LEVELS.map((t) => (
-                <button
-                  key={t.id}
-                  aria-pressed={level === t.id}
-                  onClick={() => {
-                    setLevel(t.id);
-                    setSuccess(false);
-                  }}
-                >
+              {[
+                [
+                  "Педагог",
+                  tier.duration,
+                  "Объясняет тему, решает задачи вместе с учеником и готовит к ОГЭ и ЕГЭ по базе ФИПИ.",
+                ],
+                [
+                  "Ментор",
+                  "весь пакет",
+                  "Вручную проверяет домашние задания, следит за регулярностью и каждую неделю отчитывается родителям.",
+                ],
+              ].map(([role, rhythm, text]) => (
+                <article key={role}>
                   <div>
-                    <span>{t.name}</span>
-                    <strong>{t.duration}</strong>
-                    <i>{level === t.id ? <Check size={17} /> : null}</i>
+                    <span>{role}</span>
+                    <strong>{rhythm}</strong>
+                    <i>
+                      <Check size={17} />
+                    </i>
                   </div>
-                  <p>
-                    {t.id === "standard"
-                      ? "Индивидуальная программа, фокус на теме и обратная связь родителю."
-                      : "Более продолжительный разбор и поддержка в мессенджере между занятиями."}
-                  </p>
-                </button>
+                  <p>{text}</p>
+                </article>
               ))}
             </div>
             <div className="school-package">
               <span className="eyebrow">КОЛИЧЕСТВО ЗАНЯТИЙ</span>
               <div className="package-options">
-                {LESSON_PACKAGES[level].map((p) => (
+                {packages.map((p) => (
                   <button
                     key={p.count}
                     aria-pressed={count === p.count}
@@ -579,7 +597,8 @@ export default function SchoolPage() {
                   {money(selected.current)} <span>₽</span>
                 </strong>
                 <p>
-                  {money(selected.perLesson)} ₽ за занятие · {tier.duration}
+                  {money(selected.perLesson)} ₽ за занятие вместо{" "}
+                  {money(BASE_LESSON_PRICE)} ₽ · {tier.duration}
                 </p>
               </div>
               <p className="package-explanation">
@@ -661,9 +680,7 @@ export default function SchoolPage() {
                   {subject} · {grade} класс
                 </strong>
                 <span>{goal}</span>
-                <small>
-                  {tier.name} · {count} занятий
-                </small>
+                <small>{packageLabel}</small>
               </div>
               <a href="#school-finder">
                 Изменить
@@ -699,7 +716,7 @@ export default function SchoolPage() {
                   showSocialProof={false}
                   initialData={{
                     selectedProgram: program,
-                    selectedTariff: tier.name,
+                    selectedTariff: packageLabel,
                   }}
                   submitLabel="Обсудить обучение ↗"
                   onSuccess={() => setSuccess(true)}
@@ -712,17 +729,7 @@ export default function SchoolPage() {
             )}
           </div>
         </section>
-        <div className="section school-crosslink">
-          <CodeBadge />
-          <div>
-            <span>А если хочется создавать своё?</span>
-            <strong>У Люмики есть целый мир программирования.</strong>
-          </div>
-          <Link href="/">
-            Перейти в IT
-            <ArrowUpRight size={20} />
-          </Link>
-        </div>
+        <DirectionBridge active="school" />
       </main>
       <footer className="section studio-footer">
         <div>
@@ -737,12 +744,5 @@ export default function SchoolPage() {
         </a>
       </footer>
     </div>
-  );
-}
-function CodeBadge() {
-  return (
-    <span className="school-code-badge">
-      <Braces size={28} />
-    </span>
   );
 }

@@ -83,6 +83,29 @@
 .it-price-option-end b {
   font-size: 20px;
 }
+.it-price-ladder {
+  display: grid;
+  gap: 3px;
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.it-price-ladder > span {
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 10px;
+  white-space: nowrap;
+}
+.it-price-ladder small {
+  font-size: 12px;
+  color: #8a7c96;
+}
+.it-price-ladder b {
+  min-width: 3.4em;
+  font-size: 15px;
+  text-align: right;
+  color: #292136;
+}
 .it-price-check {
   display: grid;
   place-items: center;
@@ -295,9 +318,13 @@
     gap: 12px;
     padding: 20px;
   }
-  .it-price-option-end {
+  .it-price-option-end,
+  .it-price-ladder {
     margin-left: 0;
     text-align: left;
+  }
+  .it-price-ladder > span {
+    justify-content: flex-start;
   }
   .it-price-check {
     margin-left: auto;
@@ -315,9 +342,19 @@
     padding: 20px 16px;
     gap: 12px;
   }
-  .it-price-option-end {
+  .it-price-option-end,
+  .it-price-ladder {
     margin-left: auto;
     text-align: right;
+  }
+  .it-price-ladder > span {
+    justify-content: flex-end;
+  }
+  .it-price-ladder small {
+    font-size: 11px;
+  }
+  .it-price-ladder b {
+    font-size: 14px;
   }
   .it-price-option-text strong {
     font-size: 20px;

@@ -6,15 +6,8 @@ import {
   Check,
   Code2,
   Gamepad2,
-  GraduationCap,
   Calculator,
-  BookOpen,
-  Atom,
   Sparkles,
-  Play,
-  RotateCcw,
-  MoreHorizontal,
-  Lightbulb,
   Star,
 } from "lucide-react";
 import "./ReferenceHero.css";
@@ -150,24 +143,14 @@ function RocketArt() {
   );
 }
 function SpaceDemo() {
-  const [playing, setPlaying] = useState(false);
   return (
-    <div className={`ref-space ${playing ? "playing" : ""}`}>
-      <div className="ref-blocks" aria-hidden="true">
-        <div>
-          когда <Play size={16} fill="white" /> нажато
-        </div>
-        <div>
-          идти <b>10</b> шагов
-        </div>
-        <div>
-          если касается <b>звезды</b> ?
-        </div>
-        <div>
-          сказать <b>Ура!</b> <b>2</b> сек
-        </div>
-      </div>
-      <span className="ref-level">LEVEL {playing ? "02" : "01"}</span>
+    <div className="ref-space">
+      <p className="ref-space-caption">
+        Твоя вселенная.
+        <br />
+        Твои правила.
+      </p>
+      <span className="ref-level">LEVEL 01</span>
       <div className="ref-planet">
         <i />
         <i />
@@ -181,47 +164,89 @@ function SpaceDemo() {
           strokeDasharray="6 9"
         />
       </svg>
-      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+      {[0, 2, 5, 7].map((i) => (
         <span key={i} className={`ref-star ref-star-${i}`} aria-hidden="true">
           ✦
         </span>
       ))}
       <RocketArt />
-      <div className="ref-code-float" aria-hidden="true">
-        <div>
-          <span>1</span>
-          <b>const</b> rocket = <em>new</em> Player();
-        </div>
-        <div>
-          <span>2</span>
-          <strong>rocket</strong>.fly();
-        </div>
-        <div>
-          <span>3</span>
-          <strong>collect</strong>(star);
-        </div>
-        <div>
-          <span>4</span>
-          <strong>showMessage</strong>(<i>&quot;Ура!&quot;</i>);
-        </div>
-      </div>
-      <button
-        className="ref-play"
-        aria-label={playing ? "Начать игру заново" : "Запустить демо игры"}
-        onClick={() => setPlaying(!playing)}
-      >
-        <Play size={20} fill="currentColor" />
-        {playing ? "Ещё раз" : "Играть"}
-      </button>
-      <span className="ref-game-status" aria-live="polite">
-        {playing ? "Новый уровень открыт!" : ""}
-      </span>
     </div>
   );
 }
-function ProgrammingDemo({ renderProject }) {
+function HeroWebPanel() {
+  return (
+    <div className="ref-static-panel ref-static-web">
+      <div className="ref-window-bar">
+        <span>
+          <i />
+          <i />
+          <i />
+        </span>
+        my-universe / index.html
+        <Code2 size={16} />
+      </div>
+      <div className="ref-static-web-body">
+        <div className="ref-static-web-nav">
+          orbit® <span>DESIGN YOUR WORLD</span>
+        </div>
+        <span className="ref-static-label">МОЙ ПЕРВЫЙ САЙТ</span>
+        <h3>
+          Make it
+          <br />
+          <em>your own.</em>
+        </h3>
+        <div className="ref-static-orb" aria-hidden="true" />
+      </div>
+    </div>
+  );
+}
+function HeroCodePanel() {
+  return (
+    <div className="ref-static-panel ref-static-code">
+      <div className="ref-window-bar">
+        <span>
+          <i />
+          <i />
+          <i />
+        </span>
+        booking-app / main.py
+        <Code2 size={16} />
+      </div>
+      <div className="ref-static-code-body">
+        <span className="ref-static-live">
+          <i />
+          API запущен
+        </span>
+        <pre>
+          <code>
+            <span>
+              <b>@app.post</b>(<em>"/booking"</em>)
+            </span>
+            <span>
+              <b>def</b> book(slot):
+            </span>
+            <span>
+              {"    "}db.save(slot)
+            </span>
+            <span>
+              {"    "}
+              <b>return</b> {"{"}
+              <em>"ok"</em>: True{"}"}
+            </span>
+          </code>
+        </pre>
+        <p className="ref-static-result">
+          <Check size={14} />
+          200 OK · заявка сохранена
+        </p>
+      </div>
+    </div>
+  );
+}
+function ProgrammingDemo() {
   const [project, setProject] = useState(0);
-  const labels = ["Scratch", "JavaScript", "Go"];
+  const labels = ["Scratch", "JS", "Python"];
+  const files = ["space-adventure.sb3", null, null];
   return (
     <div className="ref-window ref-program-window">
       <div
@@ -246,7 +271,9 @@ function ProgrammingDemo({ renderProject }) {
           <button
             key={label}
             role="tab"
-            aria-label={label}
+            aria-label={
+              i === 0 ? "Scratch" : i === 1 ? "JavaScript" : "Python"
+            }
             id={`project-tab-${i}`}
             aria-controls="hero-project"
             aria-selected={project === i}
@@ -258,7 +285,7 @@ function ProgrammingDemo({ renderProject }) {
             ) : i === 1 ? (
               <span className="ref-js-icon">JS</span>
             ) : (
-              <span className="ref-go-icon">Go</span>
+              <span className="ref-go-icon">Py</span>
             )}
             {label}
           </button>
@@ -277,168 +304,63 @@ function ProgrammingDemo({ renderProject }) {
                 <i />
                 <i />
               </span>
-              space-adventure.sb3
+              {files[0]}
               <Code2 size={16} />
             </div>
             <SpaceDemo />
           </>
+        ) : project === 1 ? (
+          <HeroWebPanel />
         ) : (
-          <div className="ref-existing-demo">{renderProject(project)}</div>
+          <HeroCodePanel />
         )}
       </div>
     </div>
   );
 }
-const subjectDemos = [
-  {
-    name: "Математика",
-    icon: Calculator,
-    title: "Решим уравнение вместе",
-    equation: "2x + 6 = 14",
-    steps: [
-      ["Вычтем 6 из обеих частей", "2x = 14 − 6"],
-      ["Получим", "2x = 8"],
-      ["Разделим обе части на 2", "x = 8 ÷ 2 = 4"],
-    ],
-    answer: "x = 4",
-  },
-  {
-    name: "Русский язык",
-    icon: BookOpen,
-    title: "Найдём проверочное слово",
-    equation: "л…сной → лес",
-    steps: [
-      ["Находим безударную гласную", "л…сной"],
-      ["Ставим гласную под ударение", "лес"],
-      ["Пишем ту же букву в корне", "лесной"],
-    ],
-    answer: "лесной",
-  },
-  {
-    name: "Английский",
-    icon: BookOpen,
-    title: "Соберём предложение",
-    equation: "She … a book every day.",
-    steps: [
-      ["Кто выполняет действие?", "She"],
-      ["Действие повторяется", "every day"],
-      ["Добавляем окончание -s", "reads"],
-    ],
-    answer: "She reads a book every day.",
-  },
-  {
-    name: "Физика",
-    icon: Atom,
-    title: "Найдём скорость вместе",
-    equation: "s = 120 км, t = 2 ч",
-    steps: [
-      ["Вспоминаем формулу", "v = s ÷ t"],
-      ["Подставляем значения", "v = 120 ÷ 2"],
-      ["Выполняем деление", "v = 60 км/ч"],
-    ],
-    answer: "60 км/ч",
-  },
-];
-function SchoolDemo() {
-  const [subject, setSubject] = useState(0),
-    [step, setStep] = useState(3);
-  const demo = subjectDemos[subject];
+function SchoolBoard() {
   return (
     <div className="ref-window ref-school-window">
-      <div
-        className="ref-demo-tabs ref-subject-tabs"
-        role="tablist"
-        aria-label="Примеры школьных предметов"
-        onKeyDown={(e) => {
-          if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(e.key))
-            return;
-          e.preventDefault();
-          const next =
-            e.key === "Home"
-              ? 0
-              : e.key === "End"
-                ? 3
-                : (subject + (e.key === "ArrowRight" ? 1 : 3)) % 4;
-          setSubject(next);
-          setStep(3);
-          document.getElementById(`school-demo-tab-${next}`)?.focus();
-        }}
-      >
-        {subjectDemos.map((item, i) => (
-          <button
-            key={item.name}
-            role="tab"
-            aria-label={item.name}
-            id={`school-demo-tab-${i}`}
-            aria-controls="school-demo-panel"
-            aria-selected={subject === i}
-            tabIndex={subject === i ? 0 : -1}
-            onClick={() => {
-              setSubject(i);
-              setStep(3);
-            }}
-          >
-            {i === 2 ? <span className="ref-en-icon">EN</span> : <item.icon />}
-            {item.name}
-          </button>
-        ))}
-        <MoreHorizontal aria-hidden="true" />
-      </div>
-      <div
-        className="ref-lesson"
-        id="school-demo-panel"
-        role="tabpanel"
-        aria-labelledby={`school-demo-tab-${subject}`}
-      >
-        <span className="ref-lesson-eyebrow">
-          ✧ &nbsp; ПРИМЕР РАЗБОРА НА ЗАНЯТИИ
-        </span>
-        <h2>{demo.title}</h2>
-        <div
-          className={`ref-equation ${subject === 2 ? "ref-equation-english" : ""}`}
-        >
-          {demo.equation}
+      <div className="ref-static-panel ref-static-lesson">
+        <div className="ref-window-bar">
+          <span>
+            <i />
+            <i />
+            <i />
+          </span>
+          математика · занятие
+          <Calculator size={16} />
         </div>
-        <ol className="ref-equation-steps" aria-live="polite">
-          {demo.steps.map(([text, value], i) => (
-            <li key={i} className={step > i ? "done" : ""}>
-              <span>{i + 1}</span>
-              <p>{text}</p>
-              <strong>{step > i ? value : "…"}</strong>
+        <div className="ref-static-lesson-body">
+          <span className="ref-static-label">ПРИМЕР РАЗБОРА</span>
+          <h3>
+            Решим
+            <br />
+            <em>вместе.</em>
+          </h3>
+          <p className="ref-static-eq">2x + 6 = 14</p>
+          <ol className="ref-static-steps">
+            <li>
+              <span>1</span>
+              <p>вычтем 6</p>
+              <strong>2x = 8</strong>
             </li>
-          ))}
-        </ol>
-        <button
-          className="ref-answer demo-next"
-          onClick={() => setStep(step === 3 ? 0 : step + 1)}
-          aria-label={
-            step === 3
-              ? "Разобрать решение по шагам"
-              : "Разобрать следующий шаг"
-          }
-        >
-          {step === 3 ? (
-            <>
-              <span>Ответ:</span>
-              <strong>{demo.answer}</strong>
-              <RotateCcw size={15} />
-            </>
-          ) : (
-            <>
-              <span>
-                {step === 0
-                  ? "Начнём с первого шага"
-                  : "Разобрать следующий шаг"}
-              </span>
-              <ArrowRight size={16} />
-            </>
-          )}
-        </button>
+            <li>
+              <span>2</span>
+              <p>разделим на 2</p>
+              <strong>x = 4</strong>
+            </li>
+          </ol>
+          <p className="ref-static-answer">
+            <Check size={14} />
+            Ответ: x = 4
+          </p>
+        </div>
       </div>
     </div>
   );
 }
-function HeroArt({ school, renderProject }) {
+function HeroArt({ school }) {
   return (
     <div className={`ref-art ${school ? "ref-art-school" : "ref-art-it"}`}>
       <div className="ref-glow" aria-hidden="true" />
@@ -448,90 +370,67 @@ function HeroArt({ school, renderProject }) {
         <i />
         <i />
       </div>
-      <div className="ref-plant-left">
-        <Leaves school={school} />
-      </div>
-      <div className="ref-plant-right">
-        <Leaves school={school} />
-      </div>
-      <div className="ref-plant-top">
-        <Leaves school={school} />
-      </div>
-      <Note className="ref-note-top">
-        {school ? (
-          <>
+      {school ? (
+        <>
+          <div className="ref-plant-left">
+            <Leaves />
+          </div>
+          <Note className="ref-note-top">
             Сложное
             <br />
             становится понятным!
-          </>
-        ) : (
-          <>
+          </Note>
+          <Star
+            className="ref-gold-star"
+            fill="currentColor"
+            aria-hidden="true"
+          />
+          <SchoolBoard />
+        </>
+      ) : (
+        <>
+          <div className="ref-plant-left">
+            <Leaves />
+          </div>
+          <Note className="ref-note-top">
             Из «а что, если…»
             <br />в «я сделал!»
-          </>
-        )}
-      </Note>
-      <div className="ref-floating-top">
-        {school ? (
-          <>
-            <GraduationCap />
-            <span>
-              <strong>ОГЭ · ЕГЭ</strong>
-              <small>Готовимся шаг за шагом</small>
-            </span>
-          </>
-        ) : (
-          <>
-            <Code2 />
-            <code>when idea becomes real</code>
-          </>
-        )}
-      </div>
-      {school ? (
-        <SchoolDemo />
-      ) : (
-        <ProgrammingDemo renderProject={renderProject} />
-      )}
-      <Star className="ref-gold-star" fill="currentColor" aria-hidden="true" />
-      {school && (
-        <>
-          <div className="ref-step-note">
-            <span>✦</span>Всё по шагам,
-            <br />и сразу понятно
-          </div>
-          <div className="ref-bulb" aria-hidden="true">
-            <Lightbulb />
-          </div>
+          </Note>
+          <Star
+            className="ref-gold-star ref-gold-star-it"
+            fill="currentColor"
+            aria-hidden="true"
+          />
+          <ProgrammingDemo />
         </>
       )}
       <Mascot school={school} />
-      <div className="ref-success">
-        <span className="ref-success-icon">
-          <Check />
-        </span>
-        <span>
-          <strong>{school ? "Ты справишься!" : "Это я создал!"}</strong>
-          <small>
-            {school ? (
-              "Я рядом на каждом шаге"
-            ) : (
-              <>
-                Мой первый проект —<br />
-                настоящая игра
-              </>
-            )}
-          </small>
-        </span>
-        <Sparkles />
-      </div>
-      <Note className="ref-note-bottom">
-        Больше, чем уроки —<br />
-        {school ? "это уверенность в себе" : "это приключение"}
-      </Note>
+      {school ? (
+        <div className="ref-success">
+          <span className="ref-success-icon">
+            <Check />
+          </span>
+          <span>
+            <strong>Ты справишься!</strong>
+            <small>Я рядом на каждом шаге</small>
+          </span>
+          <Sparkles />
+        </div>
+      ) : (
+        <div className="ref-success ref-success-it">
+          <span className="ref-success-icon">
+            <Check />
+          </span>
+          <span>
+            <strong>Это я создал!</strong>
+            <small>Первый проект уже готов</small>
+          </span>
+        </div>
+      )}
     </div>
   );
 }
-export default function ReferenceHero({ school = false, renderProject }) {
+export default function ReferenceHero({ school = false }) {
   return (
     <section
       className={`ref-hero ${school ? "ref-hero-school" : "ref-hero-it"}`}
@@ -542,8 +441,8 @@ export default function ReferenceHero({ school = false, renderProject }) {
           <span className="ref-eyebrow">
             <i />
             {school
-              ? "ШКОЛЬНЫЕ ПРЕДМЕТЫ · ОГЭ · ЕГЭ"
-              : "ОНЛАЙН-ШКОЛА ПРОГРАММИРОВАНИЯ · 7–16+"}
+              ? "РЕПЕТИТОРСТВО · 1–11 КЛАСС · ОГЭ · ЕГЭ"
+              : "ЛОГИКА И ПРОГРАММИРОВАНИЕ · 1–11 КЛАСС"}
           </span>
           <h1 id="ref-hero-title">
             {school ? (
@@ -576,46 +475,42 @@ export default function ReferenceHero({ school = false, renderProject }) {
           <p>
             {school ? (
               <>
-                Разбираемся в предмете, закрываем пробелы
-                <br className="ref-desktop-break" /> и готовимся к экзаменам. С
-                понятным планом
-                <br className="ref-desktop-break" /> и преподавателем, который
-                рядом.
+                Закрываем пробелы и готовимся к ОГЭ и ЕГЭ
+                <br className="ref-desktop-break" /> на уроках по 60 минут. Ментор
+                проверяет ДЗ
+                <br className="ref-desktop-break" /> и каждую неделю отчитывается
+                родителям.
               </>
             ) : (
               <>
-                Игры, сайты и приложения — идеи ребёнка становятся
-                <br className="ref-desktop-break" /> настоящими проектами. С
-                преподавателем, который
-                <br className="ref-desktop-break" /> помогает понять и
-                вдохновляет развиваться.
+                От логики и первых игр в 1–5 классе — до сайтов,
+                <br className="ref-desktop-break" /> Telegram-ботов и заказов в
+                6–11.
+                <br className="ref-desktop-break" /> На фриланс — только вместе с
+                преподавателем.
               </>
             )}
           </p>
           <div className="ref-actions">
             <a
               className="ref-primary"
-              href={school ? "#school-finder" : "#finder"}
+              href={school ? "#school-finder" : "#courses"}
             >
-              {school ? "Найти свой предмет" : "Подобрать программу"}
+              {school ? "Найти свой предмет" : "Смотреть направления"}
               <ArrowUpRight size={20} />
             </a>
             <a
               className="ref-secondary"
-              href={school ? "#school-method" : "#courses"}
+              href={school ? "#school-method" : "#finder"}
             >
-              {school ? "Как проходит обучение" : "Смотреть направления"}
+              {school ? "Как проходит обучение" : "Подобрать за 3 вопроса"}
               <ArrowRight size={21} />
             </a>
           </div>
           <div className="ref-benefits">
             {(school
-              ? [
-                  "Индивидуальный маршрут",
-                  "Онлайн с преподавателем",
-                  "В своём темпе",
-                ]
-              : ["С нуля и с опытом", "В своём темпе", "Практика на занятиях"]
+              ? ["Уроки по 60 минут", "Личный ментор", "Отчёт каждую неделю"]
+              : ["С 1 по 11 класс", "Живая проверка работ", "Без кредитов"]
             ).map((text) => (
               <span key={text}>
                 <i>
@@ -626,7 +521,7 @@ export default function ReferenceHero({ school = false, renderProject }) {
             ))}
           </div>
         </div>
-        <HeroArt school={school} renderProject={renderProject} />
+        <HeroArt school={school} />
       </div>
     </section>
   );

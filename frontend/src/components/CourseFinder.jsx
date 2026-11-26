@@ -15,15 +15,17 @@ export default function CourseFinder({ courses, onChoose }) {
   const [interest, setInterest] = useState("");
   const complete = age && experience && interest;
   const index =
-    age === "7–9" ||
-    (age === "10–12" && (experience !== "Уже писал код" || interest === "Игры"))
+    age === "1–5 класс"
       ? 0
-      : (age === "13–15" || age === "16+") &&
-          experience === "Уже писал код" &&
-          (interest === "Приложения" ||
-            interest === "Настоящее программирование")
-        ? 2
-        : 1;
+      : age === "6–7 класс" ||
+          (age === "8 класс" &&
+            experience !== "Уже писал код" &&
+            interest !== "Проекты на заказ") ||
+          (age === "9–11 класс" &&
+            experience === "Никогда не программировал" &&
+            interest !== "Проекты на заказ")
+        ? 1
+        : 2;
   const course = courses[index];
   return (
     <section
@@ -53,8 +55,7 @@ export default function CourseFinder({ courses, onChoose }) {
             ))}
           </div>
           <span>
-            {[age, experience, interest].filter(Boolean).length} из 3 — ваш
-            маршрут становится яснее
+            {[age, experience, interest].filter(Boolean).length} из 3
           </span>
         </div>
         <div className="ff-mascot" aria-hidden="true">
@@ -97,8 +98,8 @@ export default function CourseFinder({ courses, onChoose }) {
         {[
           [
             "01",
-            "Сколько лет ребёнку?",
-            ["7–9", "10–12", "13–15", "16+"],
+            "В каком классе ребёнок?",
+            ["1–5 класс", "6–7 класс", "8 класс", "9–11 класс"],
             age,
             setAge,
           ],
@@ -111,8 +112,8 @@ export default function CourseFinder({ courses, onChoose }) {
           ],
           [
             "03",
-            "Что ему интереснее создавать?",
-            ["Игры", "Сайты", "Приложения", "Прикладное программирование"],
+            "Что ему интереснее?",
+            ["Головоломки", "Игры", "Боты и сайты", "Проекты на заказ"],
             interest,
             setInterest,
           ],
@@ -148,11 +149,11 @@ export default function CourseFinder({ courses, onChoose }) {
                 </h3>
                 <p>
                   {index === 0
-                    ? "Визуальные блоки помогут освоить логику через создание игр."
+                    ? "Логические задачи, уверенная работа с компьютером и первые игры в Scratch Pro."
                     : index === 1
-                      ? "Начнём с доступных основ веба и постепенно добавим настоящий код."
-                      : "Опыт уже есть — можно исследовать серверную сторону приложений."}{" "}
-                  Точный уровень уточним на знакомстве.
+                      ? "Python и JavaScript без страха: мини-игры, Telegram-боты и веб-страницы."
+                      : "Взрослый стек и Telegram Mini Apps — с код-ревью, портфолио и первыми заказами."}{" "}
+                  Точную ступень уточним на знакомстве.
                 </p>
               </div>
               <a

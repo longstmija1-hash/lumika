@@ -4,16 +4,17 @@ import {
   ArrowUpRight,
   Box,
   Check,
-  Database,
   Gamepad2,
   Monitor,
+  Send,
   Terminal,
 } from "lucide-react";
+import { inAccusative } from "../data/itCoursePricing";
 import "./CourseDirections.css";
 
-const visuals = ["scratch", "javascript", "go"];
+const visuals = ["scratch", "javascript", "python"];
 const icons = [Gamepad2, Box, Terminal];
-const projectIcons = [Gamepad2, Monitor, Database];
+const projectIcons = [Gamepad2, Monitor, Send];
 
 function PencilAccent({ className = "" }) {
   return (
@@ -49,9 +50,9 @@ export default function CourseDirections({ courses, onChoose }) {
         </h2>
         <div className="cr-intro">
           <p>
-            От визуальных блоков до собственного API.
+            От логики и Scratch до первых заказов.
             <br />
-            Выбираем старт по готовности ребёнка, а не только по возрасту.
+            Ступень подбираем по классу и опыту ребёнка.
           </p>
           <svg viewBox="0 0 88 74" fill="none" aria-hidden="true">
             <path
@@ -96,11 +97,7 @@ export default function CourseDirections({ courses, onChoose }) {
                 />
               </div>
               <h4>{course.title}</h4>
-              <p className="cr-description">
-                {index === 0
-                  ? "Для тех, кто любит придумывать и ещё не писал код. Собираем игры и мультфильмы из понятных визуальных блоков."
-                  : course.text}
-              </p>
+              <p className="cr-description">{course.text}</p>
               <ul className="cr-skills">
                 {course.skills.map((skill) => (
                   <li key={skill}>
@@ -124,14 +121,14 @@ export default function CourseDirections({ courses, onChoose }) {
                   <i />
                   <i />
                 </span>
-                {index === 2 ? "Средний" : course.level}
+                {course.level}
               </div>
               <a
                 className="cr-cta"
                 href="#enroll"
                 onClick={() => onChoose(course.name)}
               >
-                Попробовать {course.name}
+                Попробовать «{inAccusative(course.name)}»
                 <ArrowUpRight size={23} />
                 {index === 1 && <PencilAccent />}
               </a>
@@ -140,8 +137,8 @@ export default function CourseDirections({ courses, onChoose }) {
         })}
       </div>
       <p className="cr-footnote">
-        Возраст — ориентир. Программу и сложность уточняем после знакомства с
-        ребёнком.
+        В 8 классе две ступени: «Кодинг», если код ещё новый, и «Фриланс», если
+        ребёнок уже писал. Точную выберем на знакомстве.
       </p>
     </section>
   );

@@ -8,9 +8,10 @@ const events = new Set([
   "lead_success",
 ]);
 const courses = [
-  "Scratch",
-  "JavaScript",
-  "Go",
+  "Логика",
+  "Кодинг",
+  "Фриланс",
+  "Информатика",
   "Математика",
   "Физика",
   "Русский язык",

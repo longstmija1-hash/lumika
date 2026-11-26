@@ -3,6 +3,39 @@
 import { Code2, GraduationCap, ArrowUpRight } from "lucide-react";
 import "./DirectionSwitch.css";
 
+export function DirectionBridge({ active = "it", wide = false }) {
+  return (
+    <nav
+      className={`${wide ? "direction-bridge-wide" : "section"} direction-bridge direction-bridge-${active}`}
+      aria-label="Другое направление"
+    >
+      <p>
+        {active === "it"
+          ? "Нужны школьные предметы?"
+          : "Хочется создавать своё?"}
+        <strong>
+          {active === "it"
+            ? "Репетиторство, ОГЭ и ЕГЭ"
+            : "Логика, код и первые заказы"}
+        </strong>
+      </p>
+      <div>
+        <a href="/" aria-current={active === "it" ? "page" : undefined}>
+          <Code2 size={18} />
+          Программирование
+        </a>
+        <a
+          href="/school"
+          aria-current={active === "school" ? "page" : undefined}
+        >
+          <GraduationCap size={18} />
+          Школа
+        </a>
+      </div>
+    </nav>
+  );
+}
+
 export default function DirectionSwitch({ active = "it" }) {
   return (
     <div className={`direction-bar direction-${active}`}>
@@ -10,7 +43,7 @@ export default function DirectionSwitch({ active = "it" }) {
         <span className="direction-caption">
           Одна школа.
           <br />
-          <strong>Больше возможностей.</strong>
+          <strong>С 1 по 11 класс.</strong>
         </span>
         <div
           className="direction-switch"
@@ -21,7 +54,7 @@ export default function DirectionSwitch({ active = "it" }) {
           <a href="/" aria-current={active === "it" ? "page" : undefined}>
             <Code2 />
             <span>
-              Программирование<small>Игры, сайты и настоящий код</small>
+              Программирование<small>От логики до фриланса</small>
             </span>
             <ArrowUpRight className="direction-arrow" />
           </a>
@@ -31,7 +64,7 @@ export default function DirectionSwitch({ active = "it" }) {
           >
             <GraduationCap />
             <span>
-              Школа и экзамены<small>Предметы, ОГЭ и ЕГЭ</small>
+              Школа и экзамены<small>Репетиторство, ОГЭ и ЕГЭ</small>
             </span>
             <ArrowUpRight className="direction-arrow" />
           </a>

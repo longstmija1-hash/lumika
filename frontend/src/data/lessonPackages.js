@@ -1,4 +1,4 @@
-/** Пакеты индивидуальных занятий: уровень сервиса → объём → цена */
+/** Пакеты занятий репетиторства по 60 минут: объём → цена за занятие */
 
 export const PRICING_HEADING = 'Стоимость занятий'
 
@@ -17,118 +17,62 @@ export const HONEST_HOUR_UTP = {
   note: 'В Премиуме урок длится 60+ минут: преподаватель не завершает занятие «по звонку», пока не закрыт учебный блок.',
 }
 
+export const BASE_LESSON_PRICE = 1600
+
 export const SERVICE_LEVELS = [
   {
     id: 'standard',
-    name: 'Стандарт',
-    duration: '45 минут',
-    durationNote: 'компактный урок с чётким фокусом',
+    name: 'Занятие с ментором',
+    duration: '60 минут',
+    durationNote: 'полный час с преподавателем',
     features: [
-      'Фокусный урок 45 минут без «воды»',
-      'Индивидуальная программа под цели ученика',
-      'Обратная связь и отчёты для родителя',
-      'До 3 переносов и отмен в месяц',
-      'Кураторский контроль прогресса ученика',
-      'Система жизней и наград на платформе',
+      'Урок 60 минут с профильным преподавателем',
+      'Школьная программа, ОГЭ и ЕГЭ по базе ФИПИ',
+      'Ментор вручную проверяет домашние задания',
+      'Еженедельный отчёт родителям',
     ],
     includesTier: null,
     dark: false,
-  },
-  {
-    id: 'premium',
-    name: 'Премиум',
-    duration: '60+ минут',
-    durationNote: 'полный час + разбор сложных вопросов',
-    features: [
-      'Честные 60+ минут',
-      'Топ-репетиторы с высоким рейтингом',
-      'Поддержка в мессенджере между занятиями',
-      'Безлимитные переносы и отмены',
-      'Бесплатные занятия в подарок при покупке от 16 пакетов',
-      'Индивидуальный подход при особых потребностях',
-    ],
-    includesTier: 'Стандарт',
-    dark: true,
   },
 ]
 
 const PACKAGE_MATRIX = {
   standard: {
-    listPerLesson: 1800,
+    listPerLesson: BASE_LESSON_PRICE,
     rows: [
       {
         id: 'standard-4',
         count: 4,
-        perLesson: 1440,
+        perLesson: 1520,
         goal: 'Разобрать сложную тему или закрыть один пробел',
         popular: false,
       },
       {
         id: 'standard-8',
         count: 8,
-        perLesson: 1314,
+        perLesson: 1450,
         goal: 'Подготовиться к контрольной или самостоятельной',
         popular: false,
       },
       {
         id: 'standard-16',
         count: 16,
-        perLesson: 1260,
+        perLesson: 1390,
         goal: 'Закрыть пробелы за четверть без аврала',
         popular: false,
       },
       {
         id: 'standard-32',
         count: 32,
-        perLesson: 1188,
+        perLesson: 1340,
         goal: 'Системная подготовка к ОГЭ или ЕГЭ',
         popular: true,
       },
       {
         id: 'standard-64',
         count: 64,
-        perLesson: 1134,
+        perLesson: 1300,
         goal: 'Долгосрочная программа с максимальной выгодой',
-        popular: false,
-      },
-    ],
-  },
-  premium: {
-    listPerLesson: 2294,
-    rows: [
-      {
-        id: 'premium-4',
-        count: 4,
-        perLesson: 1835,
-        goal: 'Точечная работа со сложными темами',
-        popular: false,
-      },
-      {
-        id: 'premium-8',
-        count: 8,
-        perLesson: 1674,
-        goal: 'Подготовка к контрольным и проверочным',
-        popular: false,
-      },
-      {
-        id: 'premium-16',
-        count: 16,
-        perLesson: 1605,
-        goal: 'Стабильный прогресс без перегрузки',
-        popular: false,
-      },
-      {
-        id: 'premium-32',
-        count: 32,
-        perLesson: 1414,
-        goal: 'Углублённая подготовка к экзаменам',
-        popular: true,
-      },
-      {
-        id: 'premium-64',
-        count: 64,
-        perLesson: 1445,
-        goal: 'Максимум внимания и лучшая цена часа',
         popular: false,
       },
     ],
@@ -158,7 +102,6 @@ function buildPackages(levelId) {
 
 export const LESSON_PACKAGES = {
   standard: buildPackages('standard'),
-  premium: buildPackages('premium'),
 }
 
 export const SUBJECT_RATES = [

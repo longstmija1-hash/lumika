@@ -20,9 +20,14 @@ import {
   MousePointer2,
   ChevronDown,
   Rocket,
+  Heart,
+  Link2,
+  Briefcase,
 } from "lucide-react";
 import LeadForm from "../components/landing/LeadForm";
-import DirectionSwitch from "../components/DirectionSwitch";
+import DirectionSwitch, {
+  DirectionBridge,
+} from "../components/DirectionSwitch";
 import ItCoursePricing from "../components/ItCoursePricing";
 import CourseRoadmap from "../components/CourseRoadmap";
 import { trackFunnel } from "../lib/funnelAnalytics";
@@ -37,69 +42,108 @@ import "./studio-polish.css";
 import ReferenceHero from "../components/ReferenceHero";
 import CourseDirections from "../components/CourseDirections";
 import CourseFinder from "../components/CourseFinder";
+import ApproachReference from "../components/ApproachReference";
 import TeacherReference from "../components/TeacherReference";
 
 const courses = [
   {
-    name: "Scratch",
-    tag: "Первое знакомство",
-    age: "7–12 лет",
+    name: "Логика",
+    tag: "Первые шаги в IT",
+    age: "1–5 класс",
     level: "С нуля",
     icon: Gamepad2,
     tone: "peach",
-    title: "Большие идеи.\nПервые игры.",
-    text: "Для тех, кто любит придумывать и ещё не писал код. Собираем программы из понятных визуальных блоков.",
-    skills: ["Логика, условия и циклы", "Сюжеты, персонажи и анимация"],
-    project: "Игра с уровнями и своим героем",
+    title: "Думать логично.\nСоздавать игры.",
+    text: "Логические задачи на онлайн-доске, уверенная работа с компьютером и первые игры в Scratch\u00a0Pro.",
+    skills: ["Логика, графы и алгоритмы", "Файлы, слепая печать и таблицы"],
+    project: "Своя 2D-игра или викторина",
   },
   {
-    name: "JavaScript",
-    tag: "От идеи к коду",
-    age: "12–16+ лет",
+    name: "Кодинг",
+    tag: "Первый настоящий код",
+    age: "6–8 класс",
     level: "Начальный",
     icon: Globe2,
     tone: "lavender",
-    title: "Свой сайт.\nСвои правила.",
-    text: "Для тех, кто хочет создавать в интернете. Знакомимся с HTML, CSS и оживляем страницы настоящим кодом.",
-    skills: [
-      "Вёрстка и интерактивность",
-      "События, функции и работа с данными",
-    ],
-    project: "Интерактивный сайт или мини-игра",
+    title: "Настоящий код.\nСвои проекты.",
+    text: "Переходим к Python и JavaScript: учимся разбивать задачу на шаги, читать чужой код и отлаживать свой.",
+    skills: ["Python и JavaScript без страха", "Декомпозиция и ручная отладка"],
+    project: "4 пет-проекта: игры, боты, сайты",
   },
   {
-    name: "Go",
-    tag: "Следующий уровень",
-    age: "14–16+ лет",
-    level: "С опытом",
+    name: "Фриланс",
+    tag: "Если уже есть опыт",
+    age: "8–11 класс",
+    level: "Средний",
     icon: Terminal,
     tone: "mint",
-    title: "Внутри приложений.\nЗа пределами экрана.",
-    text: "Для подростков, знакомых с основами кода. Разбираемся, как работают серверы, данные и приложения.",
-    skills: ["Структуры данных и алгоритмы", "Серверная логика и HTTP API"],
-    project: "Свой backend для приложения",
+    title: "Код для бизнеса.\nПервые заказы.",
+    text: "Сайты и Telegram Mini Apps. Портфолио и первые заказы — только вместе с преподавателем.",
+    skills: ["Python, SQL, JS, REST API и Git", "Mini Apps для магазинов и записи"],
+    project: "Telegram Mini App для бизнеса",
   },
+];
+const projects = [
+  {
+    title: "Космическое приключение",
+    stage: "Логика · 1–5 класс",
+    tone: "logic",
+    tool: "Scratch Pro",
+    tryIt: "Нажмите «Играть»",
+    text: "Ракета летит между планетами, собирает звёзды и открывает новый уровень\u00a0— по правилам, которые придумал сам ребёнок.",
+    result: "Своя игра, которую показывают друзьям",
+    icon: Heart,
+  },
+  {
+    title: "Сайт о том, что нравится",
+    stage: "Кодинг · 6–8 класс",
+    tone: "coding",
+    tool: "HTML/CSS/JS",
+    tryIt: "Нажмите «Изменить тему»",
+    text: "Свой дизайн, кнопки и анимации. Сайт меняет оформление по одному клику и открывается с любого устройства.",
+    result: "Ссылка, которой делятся с кем угодно",
+    icon: Link2,
+  },
+  {
+    title: "Онлайн-запись для бизнеса",
+    stage: "Фриланс · 8–11 класс",
+    tone: "freelance",
+    tool: "Python",
+    tryIt: "Нажмите «Запустить запрос»",
+    text: "Сервис принимает заявки на запись и сохраняет их в базу. Основа для Telegram Mini App на заказ.",
+    result: "Рабочий API для первого заказчика",
+    icon: Briefcase,
+  },
+];
+const projectPath = [
+  ["01", "Игра", "Логика"],
+  ["02", "Сайт", "Кодинг"],
+  ["03", "Заказ", "Фриланс"],
 ];
 const faqs = [
   [
     "Подойдёт, если ребёнок никогда не программировал?",
-    "Да. В Scratch начинаем с визуальных блоков: ребёнок знакомится с последовательностями, условиями и циклами. Подросткам можно начать с основ веб-разработки. На первом занятии уточним опыт и подберём посильные задачи.",
+    "Да. В 1–5 классе начинаем с логических задач, работы с компьютером и визуальных блоков Scratch Pro. В 6–8 классе можно сразу перейти к Python и JavaScript. На первом занятии уточним опыт и подберём посильные задачи.",
   ],
   [
     "Как проходят занятия и что понадобится?",
-    "Занимаемся онлайн с преподавателем. Нужен компьютер или ноутбук, стабильный интернет, микрофон и браузер. Перед началом поможем разобраться с инструментами выбранного направления.",
+    "Онлайн, в нашем виртуальном классе с интерактивной доской: преподаватель видит код каждого ученика в реальном времени. Уроки для 1–5 класса длятся 60 минут, для 6–11 — 90 минут. Нужен компьютер или ноутбук, интернет и микрофон; код пишем в браузере, устанавливать программы не нужно.",
   ],
   [
     "Как я пойму, что есть результат?",
-    "Ребёнок начнет выполнять и объяснить задания самостоятельно. Обсуждаем пройденные темы, показываем проекты и объясняем, над чем работаем дальше. Сложность растёт по мере освоения материала.",
+    "Каждую работу проверяет преподаватель или ментор — вручную, а не нейросеть. В кабинете родителя каждую неделю видны проверенные работы, комментарии, посещаемость и ссылки на проекты ребёнка.",
   ],
   [
     "Нужно ли сразу выбирать направление?",
-    "Нет. Подбор на сайте — предварительный ориентир. На знакомстве обсудим интересы и возраст ребёнка, посмотрим уровень и вместе выберем точку старта.",
+    "Нет. Подбор на сайте — предварительный ориентир. На знакомстве обсудим интересы и класс ребёнка, посмотрим уровень и вместе выберем ступень.",
   ],
   [
     "Сколько стоят занятия?",
-    "Вводный курс Scratch: 16 занятий по 1 260 ₽ — всего 20 160 ₽. JavaScript и Go: по 32 занятия по 1 188 ₽ — 38 016 ₽ за каждый курс. Все занятия индивидуальные, по 45 минут. При одном занятии в неделю это 16 или 32 учебные недели; при двух — 8 или 16. Календарный срок зависит от расписания и переносов.",
+    "Оплата помесячно и напрямую школе — без банковских кредитов и рассрочек. «Логика» (1–5 класс, уроки по 60 минут): мини-группа — 4 900 ₽ в месяц, индивидуально 4 урока — 6 400 ₽, 8 уроков — 11 900 ₽. «Кодинг» и «Фриланс» (6–11 класс, уроки по 90 минут): мини-группа до 6 человек — 5 500 ₽, «Базовый» на 4 урока — 8 400 ₽, «Интенсив» на 8 уроков — 14 900 ₽. Тематические вебинары и воркшопы — 990 ₽ за эфир.",
+  ],
+  [
+    "Когда можно брать первые заказы?",
+    "Это не «иди ищи клиентов». Сначала портфолио и код-ревью с преподавателем. На биржи Kwork и Habr Freelance выходим с 14 лет: самозанятый и только с согласия родителей.",
   ],
   [
     "Что будет на пробном занятии?",
@@ -135,13 +179,11 @@ function LinkButton({
   );
 }
 
-function ProjectPreview({ type = 0, hero = false }) {
+function ProjectPreview({ type = 0 }) {
   const [running, setRunning] = useState(false);
   useEffect(() => setRunning(false), [type]);
   return (
-    <div
-      className={`project-preview preview-${type} ${hero ? "hero-preview" : ""}`}
-    >
+    <div className={`project-preview preview-${type}`}>
       <div className="window-bar">
         <span className="window-dots">
           <i />
@@ -153,7 +195,7 @@ function ProjectPreview({ type = 0, hero = false }) {
             [
               "space-adventure.sb3",
               "my-universe / index.html",
-              "my-app / main.go",
+              "booking-app / main.py",
             ][type]
           }
         </span>
@@ -215,30 +257,34 @@ function ProjectPreview({ type = 0, hero = false }) {
         <div className="code-demo">
           <div>
             <span>01</span>
-            <b>package</b> main
+            <b>from</b> fastapi <b>import</b> FastAPI
           </div>
           <div>
             <span>02</span>
           </div>
           <div>
             <span>03</span>
-            <b>func</b> main() {"{"}
+            app = <em>FastAPI</em>()
           </div>
           <div>
-            <span>04</span> http.<em>HandleFunc</em>("/hello",
+            <span>04</span>
           </div>
           <div>
-            <span>05</span> <b>func</b>(w, r) {"{"}
+            <span>05</span>
+            @app.<em>post</em>("/booking")
           </div>
           <div>
-            <span>06</span> <em>say</em>("Hello, world!")
+            <span>06</span>
+            <b>def</b> <em>book</em>(slot):
           </div>
           <div>
-            <span>07</span> {"})"}
+            <span>07</span>
+            {"    "}db.<em>save</em>(slot)
           </div>
           <div>
             <span>08</span>
-            {"}"}
+            {"    "}
+            <b>return</b> {'{"ok": True}'}
           </div>
           <button onClick={() => setRunning(!running)}>
             <Play size={13} />
@@ -246,8 +292,8 @@ function ProjectPreview({ type = 0, hero = false }) {
           </button>
           <p className="terminal-response">
             {running
-              ? '200 OK → { "message": "Hello, world!" }'
-              : "$ go run main.go"}
+              ? '200 OK → { "ok": true }'
+              : "$ uvicorn main:app"}
             <i />
           </p>
         </div>
@@ -338,7 +384,7 @@ export default function LandingPage() {
         </div>
       </header>
       <main id="main">
-        <ReferenceHero renderProject={(type) => <ProjectPreview type={type} hero />} />
+        <ReferenceHero />
         <div className="principle-strip section">
           <span>
             Меньше «просто за компьютером».
@@ -348,30 +394,30 @@ export default function LandingPage() {
           <div>
             <Braces />
             <span>
-              Настоящие навыки
+              Живая проверка
               <br />
-              <b>вместо пассивного просмотра</b>
+              <b>каждой строчки кода</b>
             </span>
           </div>
           <div>
             <MousePointer2 />
             <span>
-              Личный маршрут
+              Своя онлайн-доска
               <br />
-              <b>по возрасту и интересам</b>
+              <b>и песочница в браузере</b>
             </span>
           </div>
           <div>
             <Globe2 />
             <span>
-              Из любой точки
+              Оплата помесячно
               <br />
-              <b>онлайн с преподавателем</b>
+              <b>без банковских кредитов</b>
             </span>
           </div>
         </div>
         <CourseDirections courses={courses} onChoose={(name) => { chooseProgram(name); setSuccess(false); }} />
-        <CourseRoadmap onChoose={chooseProgram} />
+        <DirectionBridge wide />
         <CourseFinder
           courses={courses}
           onChoose={(value) => {
@@ -379,131 +425,87 @@ export default function LandingPage() {
             setSuccess(false);
           }}
         />
-        <section id="approach" className="section section-space reveal">
-          <div className="section-heading">
-            <div>
-              <span className="eyebrow">ПОНЯТЬ. ПОПРОБОВАТЬ. СОЗДАТЬ.</span>
-              <h2>
-                Не зритель урока.
-                <br />
-                <span className="muted-heading">Автор своего проекта.</span>
-              </h2>
-            </div>
-            <p>
-              Преподаватель рядом, но мышку держит ребёнок. Учимся рассуждать,
-              искать решения и спокойно относиться к ошибкам.
-            </p>
-          </div>
-          <div className="approach-grid">
-            <div className="lesson-board">
-              <div className="board-top">
-                <span>
-                  <i className="status-dot" />
-                  МАСТЕРСКАЯ ИДЕЙ
-                </span>
-                <span>ЗАНЯТИЕ / 01</span>
-              </div>
-              <div className="logic-block block-yellow">
-                когда нажат <Play size={14} fill="currentColor" />
-              </div>
-              <div className="logic-block block-purple">
-                повторить <b>10</b> раз
-                <div className="logic-block block-blue">
-                  идти <b>10</b> шагов <ArrowRight size={15} />
-                </div>
-              </div>
-              <div className="board-comment">
-                <span>ДФ</span>
-                <p>
-                  «А что изменится, если увеличить число шагов? Давай проверим.»
-                </p>
-              </div>
-              <span className="board-caption">
-                Не даём готовый ответ. Помогаем его найти.
-              </span>
-            </div>
-            <div className="lesson-steps">
-              {[
-                [
-                  "01",
-                  "Начинаем с интереса",
-                  "Обсуждаем идею и ставим понятную цель: что сегодня должно заработать?",
-                ],
-                [
-                  "02",
-                  "Разбираемся на практике",
-                  "Немного объяснений — и сразу пробуем. Проверяем гипотезы, исправляем ошибки вместе.",
-                ],
-                [
-                  "03",
-                  "Замечаем результат",
-                  "Ребёнок показывает, что получилось. Обсуждаем успехи и следующий шаг с родителем.",
-                ],
-              ].map(([n, title, text]) => (
-                <div key={n}>
-                  <span>{n}</span>
-                  <div>
-                    <h3>{title}</h3>
-                    <p>{text}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <CourseRoadmap onChoose={chooseProgram} />
+        <ApproachReference />
         <section id="projects" className="projects-section">
           <div className="section section-space reveal">
-            <div className="section-heading">
+            <div className="section-heading projects-heading">
               <div>
-                <span className="eyebrow">ЗНАНИЯ, КОТОРЫЕ МОЖНО ПОКАЗАТЬ</span>
+                <span className="eyebrow">ЖИВЫЕ УЧЕБНЫЕ ПРОЕКТЫ</span>
                 <h2>
-                  Не просто «прошёл тему».
-                  <br />А вот что получилось.
+                  Не скриншоты.
+                  <br />
+                  <span className="muted-heading">Можно пощупать.</span>
                 </h2>
               </div>
-              <span className="example-label">Примеры учебных проектов</span>
+              <p>
+                Три демо с трёх ступеней. Запустите игру, смените тему сайта или
+                отправьте запрос&nbsp;— так же, как это делает ученик на занятии.
+              </p>
             </div>
+            <ol className="projects-path" aria-label="Путь от игры к заказу">
+              {projectPath.map(([n, label, stage], i) => (
+                <li key={label}>
+                  <span>{n}</span>
+                  <strong>{label}</strong>
+                  <small>{stage}</small>
+                  {i < projectPath.length - 1 && (
+                    <ArrowRight className="projects-path-arrow" aria-hidden="true" />
+                  )}
+                </li>
+              ))}
+            </ol>
             <div className="projects-grid">
-              {[
-                [
-                  "Космическое приключение",
-                  "Scratch",
-                  "Персонаж движется, собирает очки и проходит уровни. За игрой — условия, циклы и события.",
-                ],
-                [
-                  "Сайт о том, что нравится",
-                  "JavaScript",
-                  "Собственный дизайн, кнопки и интерактивные элементы. И ссылка, которой можно поделиться.",
-                ],
-                [
-                  "Сервис с собственным API",
-                  "Go",
-                  "Приложение принимает запросы и возвращает данные. Первый взгляд на серверную разработку.",
-                ],
-              ].map(([title, name, text], i) => (
-                <article key={name}>
+              {projects.map((project, i) => (
+                <article
+                  key={project.title}
+                  className={`project-${project.tone}`}
+                >
+                  <span className="project-index" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                   <ProjectPreview type={i} />
                   <div className="project-meta">
-                    <span>
-                      0{i + 1} / {name}
+                    <span className="project-stage">
+                      <i aria-hidden="true" />
+                      {project.stage}
                     </span>
-                    <ArrowUpRight size={19} />
+                    <span className="project-tool">{project.tool}</span>
                   </div>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
+                  <p className="project-try">
+                    <MousePointer2 size={15} aria-hidden="true" />
+                    {project.tryIt}
+                  </p>
+                  <h3>{project.title}</h3>
+                  <p>{project.text}</p>
+                  <div className="project-share">
+                    <span className="project-share-icon" aria-hidden="true">
+                      <project.icon size={17} />
+                    </span>
+                    <span>
+                      <small>Результат</small>
+                      <strong>{project.result}</strong>
+                    </span>
+                  </div>
                 </article>
               ))}
             </div>
-            <div className="learning-path">
-              <span>Первая идея</span>
-              <ArrowRight />
-              <span>Работающая логика</span>
-              <ArrowRight />
-              <span>Самостоятельный код</span>
-              <ArrowRight />
-              <span>
-                Свой продукт <Sparkles size={16} />
-              </span>
+            <div className="projects-next">
+              <div className="projects-next-copy">
+                <span className="projects-next-icon" aria-hidden="true">
+                  <Sparkles size={22} />
+                </span>
+                <p>
+                  <strong>
+                    {"Сегодня\u00a0— игра. Завтра\u00a0— первый заказ."}
+                  </strong>
+                  Каждый проект ребёнок собирает сам, а преподаватель проверяет
+                  работу вручную.
+                </p>
+              </div>
+              <LinkButton href="#finder" secondary>
+                Подобрать первую ступень
+              </LinkButton>
             </div>
           </div>
         </section>
@@ -536,6 +538,7 @@ export default function LandingPage() {
             ))}
           </div>
         </section>
+        <DirectionBridge />
         <section id="enroll" className="section enroll-section reveal">
           <div className="enroll-copy">
             <span className="eyebrow">БОЛЬШОЕ НАЧИНАЕТСЯ С ЛЮБОПЫТСТВА</span>
@@ -608,12 +611,11 @@ export default function LandingPage() {
                 {pricedCourse && (
                   <div className="it-enroll-price" aria-live="polite">
                     <strong>
-                      {formatRubles(pricedCourse.total)} ₽ за курс{" "}
+                      от {formatRubles(pricedCourse.price)} ₽ в месяц ·{" "}
                       {pricedCourse.name}
                     </strong>
-                    {pricedCourse.count} занятий ×{" "}
-                    {formatRubles(pricedCourse.perLesson)} ₽ · по{" "}
-                    {pricedCourse.duration} минут
+                    {pricedCourse.grades} · уроки по {pricedCourse.duration}{" "}
+                    минут · без кредитов
                   </div>
                 )}
                 <LeadForm
@@ -624,7 +626,7 @@ export default function LandingPage() {
                     selectedProgram: pricedCourse
                       ? describeItCourse(pricedCourse)
                       : program,
-                    selectedTariff: pricedCourse ? "Стандарт" : "",
+                    selectedTariff: pricedCourse ? "Подписка" : "",
                   }}
                   submitLabel="Записаться на пробное занятие ↗"
                   onSuccess={() => setSuccess(true)}

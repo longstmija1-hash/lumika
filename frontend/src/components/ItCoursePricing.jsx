@@ -8,14 +8,21 @@ import {
   Terminal,
   Clock3,
 } from "lucide-react";
-import { IT_COURSE_PRICING, formatRubles } from "../data/itCoursePricing";
+import {
+  IT_COURSE_PRICING,
+  WEBINAR_PRICE,
+  formatRubles,
+  inAccusative,
+} from "../data/itCoursePricing";
 import "./ItCoursePricing.css";
 import { trackFunnel } from "../lib/funnelAnalytics";
 
 const icons = [Gamepad2, Globe2, Terminal];
+const formatLabels = ["группа", "4 урока", "8 уроков"];
 export default function ItCoursePricing({ onChoose }) {
   const [index, setIndex] = useState(0);
   const course = IT_COURSE_PRICING[index];
+  const [group, ...individual] = course.formats;
   return (
     <section
       id="it-pricing"
@@ -25,14 +32,14 @@ export default function ItCoursePricing({ onChoose }) {
         <div>
           <span className="eyebrow">ВСЯ СТОИМОСТЬ — СРАЗУ</span>
           <h2>
-            Один курс.
+            Помесячно.
             <br />
-            <span>Понятная сумма.</span>
+            <span>Без кредитов.</span>
           </h2>
         </div>
         <p>
-          Фиксированный вводный курс с преподавателем и собственным проектом. Вы
-          выбираете направление — стоимость всего курса уже рассчитана.
+          Прямая подписка на месяц занятий — без банков и рассрочек. Выберите
+          направление: все форматы и цены уже указаны.
         </p>
       </div>
       <div className="it-pricing-grid">
@@ -60,12 +67,16 @@ export default function ItCoursePricing({ onChoose }) {
                 <span className="it-price-option-text">
                   <strong>{item.name}</strong>
                   <span>
-                    {item.count} занятий · {item.duration} минут
+                    {item.grades} · {item.duration} минут
                   </span>
                 </span>
-                <span className="it-price-option-end">
-                  <b>{formatRubles(item.total)} ₽</b>
-                  <span>за весь курс</span>
+                <span className="it-price-ladder">
+                  {item.formats.map((format, n) => (
+                    <span key={format.name}>
+                      <small>{formatLabels[n]}</small>
+                      <b>{formatRubles(format.price)}</b>
+                    </span>
+                  ))}
                 </span>
                 <span className="it-price-check" aria-hidden="true">
                   {index === i && <Check size={15} />}
@@ -74,24 +85,24 @@ export default function ItCoursePricing({ onChoose }) {
             );
           })}
           <p className="it-price-format">
-            <Clock3 size={18} /> Индивидуально · онлайн · формат «Стандарт»
+            <Clock3 size={18} /> Онлайн · оплата помесячно · работы проверяем
+            вручную
           </p>
         </div>
         <div className="it-price-detail">
           <div aria-live="polite" aria-atomic="true">
             <div className="it-price-kicker">
-              <span>ВВОДНЫЙ КУРС / {course.name}</span>
-              <span>Фиксированная цена</span>
+              <span>ПОДПИСКА / {course.name}</span>
+              <span>Без кредитов</span>
             </div>
             <p className="it-price-total">
-              {formatRubles(course.total)} <span>₽</span>
+              {formatRubles(group.price)} <span>₽/мес</span>
             </p>
             <p className="it-price-equation">
-              {course.count} занятий × {formatRubles(course.perLesson)} ₽ ={" "}
-              <strong>{formatRubles(course.total)} ₽</strong>
+              {group.name} · уроки по <strong>{course.duration} минут</strong>
             </p>
             <div className="it-price-result">
-              <span>ПРОЕКТ КУРСА</span>
+              <span>РЕЗУЛЬТАТ</span>
               <h3>{course.result}</h3>
             </div>
             <ol className="it-price-stages">
@@ -100,12 +111,12 @@ export default function ItCoursePricing({ onChoose }) {
               ))}
             </ol>
             <div className="it-price-timing">
-              <span>
-                При 1 занятии в неделю <b>{course.count} учебных недель</b>
-              </span>
-              <span>
-                При 2 занятиях в неделю <b>{course.count / 2} учебных недель</b>
-              </span>
+              {individual.map((format) => (
+                <span key={format.name}>
+                  {format.name}{" "}
+                  <b>{formatRubles(format.price)}&nbsp;₽ в месяц</b>
+                </span>
+              ))}
             </div>
           </div>
           <a
@@ -113,12 +124,13 @@ export default function ItCoursePricing({ onChoose }) {
             className="studio-button"
             onClick={() => onChoose(course.name)}
           >
-            Выбрать курс {course.name}
+            Выбрать «{inAccusative(course.name)}»
             <ArrowUpRight size={19} />
           </a>
           <p className="it-price-note">
-            Полная стоимость указанного числа занятий. Календарный срок зависит
-            от расписания и переносов. Заявка не обязывает к оплате.
+            Цена за месяц занятий, оплата напрямую школе. Тематические вебинары
+            для 6–11 класса — {formatRubles(WEBINAR_PRICE)}&nbsp;₽ за эфир. Заявка
+            не обязывает к оплате.
           </p>
         </div>
       </div>

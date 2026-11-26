@@ -967,13 +967,6 @@
 .projects-section .section-space {
   padding-block: 78px;
 }
-.example-label {
-  font-size: 10px;
-  border: 1px solid #d9d3e1;
-  border-radius: 20px;
-  padding: 7px 12px;
-  color: #8a7e97;
-}
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1034,7 +1027,7 @@
   margin: 8px 0 9px;
   letter-spacing: -0.6px;
 }
-.projects-grid article > p {
+.projects-grid article > p:not(.project-try) {
   font-size: 12px;
   line-height: 1.85;
   color: #817689;
@@ -1182,25 +1175,6 @@
 .projects-grid .terminal-response {
   font-size: 7px;
   padding-top: 7px;
-}
-.learning-path {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 43px;
-  padding-top: 25px;
-  border-top: 1px solid #dcd5e3;
-  font-size: 11px;
-  color: #908099;
-}
-.learning-path > svg {
-  width: 14px;
-}
-.learning-path span:last-child {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #72578b;
 }
 .trust-section {
   display: grid;
@@ -2221,10 +2195,6 @@
   .lesson-steps p {
     font-size: 13px;
   }
-  .example-label {
-    display: inline-block;
-    margin-top: 22px;
-  }
   .projects-grid {
     grid-template-columns: 1fr;
     gap: 32px;
@@ -2296,22 +2266,12 @@
   .projects-grid article > h3 {
     font-size: 22px;
   }
-  .projects-grid article > p {
+  .projects-grid article > p:not(.project-try) {
     font-size: 13px;
   }
   .project-meta {
     font-size: 10px;
     margin-top: 17px;
-  }
-  .learning-path {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    gap: 20px;
-    font-size: 10px;
-    margin-top: 30px;
-  }
-  .learning-path > svg:nth-child(4) {
-    display: none;
   }
   .trust-section {
     grid-template-columns: 1fr;
@@ -2424,7 +2384,7 @@
 .studio .course-card > p,
 .studio .section-heading > p,
 .studio .lesson-steps p,
-.studio .projects-grid article > p,
+.studio .projects-grid article > p:not(.project-try),
 .studio .trust-section > div > p,
 .studio .teacher-card > p,
 .studio .faq-list details > p {

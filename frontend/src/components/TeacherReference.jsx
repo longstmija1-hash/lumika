@@ -38,7 +38,7 @@ export default function TeacherReference() {
           </div>
           <div className="tr-benefit">
             <span className="tr-benefit-icon"><Code2 aria-hidden="true" /></span>
-            <div><h3>Прогресс на практике</h3><p>Обсуждаем проекты и следующие шаги.</p></div>
+            <div><h3>Живая проверка</h3><p>Каждую работу смотрит преподаватель.</p></div>
           </div>
         </div>
       </div>
