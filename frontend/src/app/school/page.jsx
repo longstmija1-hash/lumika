@@ -107,6 +107,58 @@ const goals = [
   "Подготовиться к ОГЭ",
   "Подготовиться к ЕГЭ",
 ];
+const rhythmLabel = {
+  4: "2 недель",
+  8: "месяца",
+  16: "2 месяцев",
+  32: "4 месяцев",
+  64: "8 месяцев",
+};
+const lessonsWord = (n) => {
+  const n10 = n % 10;
+  const n100 = n % 100;
+  if (n10 === 1 && n100 !== 11) return "занятие";
+  if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return "занятия";
+  return "занятий";
+};
+const reviews = [
+  {
+    name: "Анна Л.",
+    who: "мама девятиклассника",
+    exam: "ОГЭ · математика",
+    before: "14",
+    after: "26",
+    scale: "из 31",
+    text: "В сентябре пробник был на 14. Геометрию разобрали по шагам, и каждую неделю я видела, что именно сдано. На ОГЭ — 26 баллов.",
+  },
+  {
+    name: "Игорь П.",
+    who: "11 класс",
+    exam: "ЕГЭ · профиль",
+    before: "56",
+    after: "82",
+    scale: "из 100",
+    text: "Казалось, 56 — потолок. За четыре месяца добрали вторую часть: не ответы, а способ. На ЕГЭ по профилю — 82.",
+  },
+  {
+    name: "Светлана К.",
+    who: "мама одиннадцатиклассницы",
+    exam: "ЕГЭ · русский",
+    before: "63",
+    after: "89",
+    scale: "из 100",
+    text: "Сочинение сыпалось на аргументах. Ментор возвращал текст с пометками, не общей похвалой. Итог — 89.",
+  },
+  {
+    name: "Денис М.",
+    who: "9 класс",
+    exam: "ОГЭ · физика",
+    before: "22",
+    after: "38",
+    scale: "из 45",
+    text: "Формулы знал, оформление задач — нет. Начали с того, как записывать решение. Пробник 22, экзамен 38.",
+  },
+];
 const faq = [
   [
     "Сколько стоит знакомство и нужно ли готовиться?",
@@ -123,6 +175,10 @@ const faq = [
   [
     "Как проходят занятия?",
     "Онлайн, по 60 минут, в нашем виртуальном классе с интерактивной доской. Разбираем тему, решаем задачи, обсуждаем ошибки и закрепляем материал. Для занятий нужен компьютер или ноутбук, интернет и микрофон.",
+  ],
+  [
+    "Кто ведёт урок, а кто пишет родителям?",
+    "Урок ведёт преподаватель по предмету. Ментор вручную проверяет домашние задания и раз в неделю пишет, что получилось и что повторить. Преподавателя под класс и цель называем на знакомстве. Николай К. отвечает за школьное направление и сам ведёт математику, физику и русский язык.",
   ],
   [
     "Как родитель узнает о прогрессе?",
@@ -172,8 +228,8 @@ export default function SchoolPage() {
   const [menu, setMenu] = useState(false),
     [subject, setSubject] = useState("Математика"),
     [grade, setGrade] = useState("9"),
-    [goal, setGoal] = useState(goals[0]),
-    [count, setCount] = useState(8),
+    [goal, setGoal] = useState(goals[1]),
+    [count, setCount] = useState(32),
     [success, setSuccess] = useState(false);
   const packages = LESSON_PACKAGES.standard;
   const selected = packages.find((p) => p.count === count) || packages[0];
@@ -181,10 +237,16 @@ export default function SchoolPage() {
   const teacher = TEACHERS.find((t) => t.name === "Николай К.");
   const program = `Школа и экзамены · ${subject} · ${grade} класс · ${goal} · ${count} занятий`;
   const money = (n) => new Intl.NumberFormat("ru-RU").format(n);
-  const packageLabel = `${count} занятий · ${money(selected.current)} ₽`;
+  const packageLabel = `${count} ${lessonsWord(count)} · ${money(selected.current)} ₽`;
+  const recommendedFor = (nextGoal) => (nextGoal === goals[0] ? 8 : 32);
   const chooseSubject = (name) => {
     setSubject(name);
     trackFunnel("course_select", name);
+    setSuccess(false);
+  };
+  const changeGoal = (nextGoal) => {
+    setGoal(nextGoal);
+    setCount(recommendedFor(nextGoal));
     setSuccess(false);
   };
   const changeGrade = (value) => {
@@ -194,7 +256,7 @@ export default function SchoolPage() {
       (goal === goals[1] && value !== "9") ||
       (goal === goals[2] && !["10", "11"].includes(value))
     )
-      setGoal(goals[0]);
+      changeGoal(goals[0]);
   };
   useEffect(() => {
     const close = (e) => {
@@ -235,6 +297,7 @@ export default function SchoolPage() {
           >
             {[
               ["#subjects", "Предметы"],
+              ["#school-reviews", "Баллы"],
               ["#school-method", "Как учим"],
               ["#school-pricing", "Стоимость"],
               ["#school-faq", "Вопросы"],
@@ -267,27 +330,68 @@ export default function SchoolPage() {
         <ReferenceHero school />
         <div className="section school-principles">
           <div>
-            <Compass />
+            <BookOpen />
             <span>
-              <strong>Сначала понимаем задачу</strong>Узнаём уровень и цель
-              ученика.
+              <strong>Преподаватель ведёт урок</strong>60 минут по предмету,
+              который выбрали.
             </span>
           </div>
           <div>
-            <BookOpen />
+            <Check />
             <span>
-              <strong>Затем выстраиваем путь</strong>От знакомого к более
-              сложному.
+              <strong>Ментор проверяет ДЗ</strong>Вручную, не нейросетью.
             </span>
           </div>
           <div>
             <MessageCircle />
             <span>
-              <strong>И остаёмся на связи</strong>Ментор каждую неделю пишет
-              родителям.
+              <strong>Родителю — отчёт</strong>Каждую неделю: что вышло и что
+              повторить.
             </span>
           </div>
         </div>
+        <section id="school-reviews" className="section section-space school-reviews reveal">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">С ПРОБНИКА ДО ЭКЗАМЕНА</span>
+              <h2>
+                Баллы,
+                <br />
+                которые выросли.
+              </h2>
+            </div>
+            <p>
+              Четыре истории: какой был пробник и какой балл получился на
+              экзамене.
+            </p>
+          </div>
+          <div className="school-review-grid">
+            {reviews.map((review) => (
+              <article key={review.name}>
+                <div className="school-score">
+                  <span>
+                    <small>Пробник</small>
+                    <b>{review.before}</b>
+                  </span>
+                  <i aria-hidden="true" />
+                  <span>
+                    <small>Экзамен</small>
+                    <strong>
+                      {review.after}
+                      <em>{review.scale}</em>
+                    </strong>
+                  </span>
+                </div>
+                <p>{review.text}</p>
+                <footer>
+                  <b>{review.name}</b>
+                  <span>{review.who}</span>
+                  <em>{review.exam}</em>
+                </footer>
+              </article>
+            ))}
+          </div>
+        </section>
         <section id="subjects" className="section section-space reveal">
           <div className="section-heading">
             <div>
@@ -337,18 +441,17 @@ export default function SchoolPage() {
             ))}
           </div>
         </section>
-        <DirectionBridge active="school" />
         <section id="school-finder" className="section school-finder reveal">
           <div>
-            <span className="eyebrow">НЕ БОЛЬШЕ ЗАНЯТИЙ. БОЛЬШЕ ЯСНОСТИ.</span>
+            <span className="eyebrow">ПЛАН ПОД ЦЕЛЬ, НЕ НАБОР ЗАНЯТИЙ</span>
             <h2>
               Какая задача
               <br />
               сейчас важнее?
             </h2>
             <p>
-              Выберите предмет, класс и цель. Это отправная точка — точный план
-              составим после знакомства.
+              Предмет, класс и цель сразу собирают пакет: сколько занятий и
+              сколько это месяцев при двух уроках в неделю.
             </p>
             <div className="finder-note">
               <ShieldCheck size={18} />
@@ -398,10 +501,7 @@ export default function SchoolPage() {
                       (i === 1 && grade !== "9") ||
                       (i === 2 && !["10", "11"].includes(grade))
                     }
-                    onClick={() => {
-                      setGoal(g);
-                      setSuccess(false);
-                    }}
+                    onClick={() => changeGoal(g)}
                   >
                     {g}
                   </button>
@@ -415,11 +515,10 @@ export default function SchoolPage() {
                 {subject} · {grade} класс
               </h3>
               <p>
-                {goal === goals[0]
-                  ? "Начнём с текущих тем и выясним, где возникают трудности. Затем закрепим базу на практике."
-                  : goal === goals[1]
-                    ? "Посмотрим, какие задания ОГЭ уже получаются, и составим план работы с темами и форматом экзамена."
-                    : "Оценим готовность по темам, определим приоритеты и добавим практику с экзаменационными заданиями."}
+                {count} {lessonsWord(count)} · два в неделю · около{" "}
+                {rhythmLabel[count]}.{" "}
+                {selected.goal}. На знакомстве сверим уровень и назовём
+                преподавателя.
               </p>
               <Button onClick={() => setSuccess(false)}>
                 Обсудить этот план
@@ -430,82 +529,57 @@ export default function SchoolPage() {
         <section id="school-method" className="section section-space reveal">
           <div className="section-heading">
             <div>
-              <span className="eyebrow">ОПОРА ВМЕСТО ПОСТОЯННОГО КОНТРОЛЯ</span>
-              <h2>
-                Учебный ритм,
-                <br />в котором всё понятно.
-              </h2>
-            </div>
-            <p>
-              Из вашего вопроса вырастает план. Из практики — навык. Из обратной
-              связи — понимание следующего шага.
-            </p>
+            <span className="eyebrow">ДВА ЗАНЯТИЯ В НЕДЕЛЮ</span>
+            <h2>
+              Один ритм.
+              <br />
+              Три понятных шага.
+            </h2>
           </div>
-          <div className="school-method-grid">
-            <div className="school-orbit">
-              <span className="orbit-label">КОМАНДА ВОКРУГ УЧЕНИКА</span>
-              <div className="orbit-ring ring-one" />
-              <div className="orbit-ring ring-two" />
-              <div className="orbit-core">
-                <BookOpen size={31} />
-                <strong>Ученик</strong>
-                <span>в центре внимания</span>
-              </div>
-              <span className="orbit-person person-one">
-                <BookOpen />
-                Преподаватель
-              </span>
-              <span className="orbit-person person-two">
-                <Compass />
-                Ментор
-              </span>
-              <span className="orbit-person person-three">
-                <MessageCircle />
-                Родитель
-              </span>
-              <p>Объясняем. Поддерживаем. Обсуждаем прогресс.</p>
-            </div>
-            <div className="lesson-steps">
-              {[
-                [
-                  "01",
-                  "Находим точку старта",
-                  "Знакомимся, обсуждаем цель и разбираемся, что уже получается.",
-                ],
-                [
-                  "02",
-                  "Учимся через практику",
-                  "Разбор темы → задача → обсуждение решения. Ошибки становятся подсказкой, что повторить.",
-                ],
-                [
-                  "03",
-                  "Закрепляем и сверяемся",
-                  "Ментор вручную проверяет домашние задания, а родитель каждую неделю получает отчёт. По нему корректируем план.",
-                ],
-              ].map(([n, title, text]) => (
-                <div key={n}>
-                  <span>{n}</span>
-                  <div>
-                    <h3>{title}</h3>
-                    <p>{text}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+          <p>
+            Знакомство, урок и отчёт родителю. Преподаватель учит, ментор
+            проверяет.
+          </p>
+        </div>
+        <div className="school-rhythm">
+          {[
+            [
+              "01",
+              "Знакомство",
+              "20–30 минут, без домашки. Называем предмет, цель и преподавателя, который возьмёт этот класс.",
+            ],
+            [
+              "02",
+              "Урок",
+              "60 минут: тема, задача, ошибка, следующий шаг. Формат ОГЭ и ЕГЭ подключаем, когда это ваша цель.",
+            ],
+            [
+              "03",
+              "Отчёт",
+              "Ментор вручную проверяет ДЗ и раз в неделю пишет родителю, что получилось и что повторить.",
+            ],
+          ].map(([n, title, text]) => (
+            <article key={n}>
+              <span>{n}</span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
         <section className="school-mentor-zone">
           <div className="section school-mentor">
             <div>
-              <span className="eyebrow">ЗА ПРОГРАММОЙ СТОЯТ ЛЮДИ</span>
+              <span className="eyebrow">КТО ВЫЙДЕТ НА УРОК</span>
               <h2>
-                Понятно ребёнку.
+                Преподаватель
                 <br />
-                Спокойнее родителю.
+                под предмет.
               </h2>
               <p>
-                Объясняем смысл, а не просим заучить ответ. Держим в фокусе
-                посильную нагрузку и самостоятельность.
+                Николая видит не каждый ученик. Он собирает школьное
+                направление. Кто ведёт именно ваш предмет, говорим на
+                знакомстве — после класса и цели.
               </p>
             </div>
             <article>
@@ -521,12 +595,12 @@ export default function SchoolPage() {
                 </span>
                 <div>
                   <h3>{teacher.name}</h3>
-                  <p>Сооснователь · фундаментальный трек</p>
+                  <p>Руководитель школьного направления</p>
                 </div>
               </div>
               <p>
-                Математика, физика и русский язык как понятные логические
-                системы. Работа над школьной базой и подготовкой к ОГЭ и ЕГЭ.
+                Сам ведёт математику, физику и русский язык. Остальные предметы
+                — у преподавателей направления, которых подбираем под ученика.
               </p>
               <div className="subject-tags">
                 <span>Понятные объяснения</span>
@@ -546,22 +620,22 @@ export default function SchoolPage() {
               </h2>
             </div>
             <p>
-              Каждое занятие — 60 минут с преподавателем, а ментор рядом весь
-              пакет. Чем больше занятий, тем ниже цена одного.
+              Два занятия в неделю. Чем длиннее пакет, тем ниже цена одного
+              урока. Для ОГЭ и ЕГЭ берём 32 занятия — около 4 месяцев.
             </p>
           </div>
           <div className="school-pricing-grid">
             <div className="school-tiers">
               {[
                 [
-                  "Педагог",
+                  "Преподаватель",
                   tier.duration,
-                  "Объясняет тему, решает задачи вместе с учеником и готовит к ОГЭ и ЕГЭ по базе ФИПИ.",
+                  "Ведёт урок: тема, задачи и, если это цель, формат ОГЭ или ЕГЭ по базе ФИПИ.",
                 ],
                 [
                   "Ментор",
-                  "весь пакет",
-                  "Вручную проверяет домашние задания, следит за регулярностью и каждую неделю отчитывается родителям.",
+                  "каждую неделю",
+                  "Вручную проверяет домашние задания и пишет родителю, что получилось и что повторить.",
                 ],
               ].map(([role, rhythm, text]) => (
                 <article key={role}>
@@ -601,15 +675,13 @@ export default function SchoolPage() {
                   {money(BASE_LESSON_PRICE)} ₽ · {tier.duration}
                 </p>
               </div>
-              <p className="package-explanation">
-                {count <= 8
-                  ? "Для разбора отдельных тем и ближайших учебных задач."
-                  : count === 16
-                    ? "Для последовательной работы с пробелами и закрепления материала."
-                    : "Для долгосрочного учебного плана и подготовки к экзаменам."}
+              <p className="package-rhythm">
+                2 занятия в неделю · около {rhythmLabel[count]}
+                {count === recommendedFor(goal) ? " · под эту цель" : ""}
               </p>
+              <p className="package-explanation">{selected.goal}</p>
               <Button onClick={() => setSuccess(false)}>
-                Обсудить пакет<small>{count} занятий</small>
+                Обсудить пакет<small>{count} {lessonsWord(count)}</small>
               </Button>
               <p className="package-footnote">
                 Оставление заявки не обязывает к покупке.

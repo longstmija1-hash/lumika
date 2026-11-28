@@ -237,7 +237,7 @@ function ProjectPreview({ type = 0 }) {
           </div>
         </div>
       ) : type === 1 ? (
-        <div className="web-demo">
+        <div className={`web-demo ${running ? "themed" : ""}`}>
           <div className="web-demo-nav">
             orbit® <span>DESIGN YOUR WORLD</span>
           </div>
@@ -369,7 +369,7 @@ export default function LandingPage() {
             href="#enroll"
             onClick={() => setMenu(false)}
           >
-            Пробное занятие
+            Первое бесплатное занятие
             <ArrowUpRight size={16} />
           </a>
           <button

@@ -328,32 +328,32 @@ function SchoolBoard() {
             <i />
             <i />
           </span>
-          математика · занятие
+          математика · ОГЭ
           <Calculator size={16} />
         </div>
         <div className="ref-static-lesson-body">
-          <span className="ref-static-label">ПРИМЕР РАЗБОРА</span>
+          <span className="ref-static-label">ПРИМЕР · 9 КЛАСС</span>
           <h3>
-            Решим
+            Квадратное
             <br />
-            <em>вместе.</em>
+            <em>уравнение.</em>
           </h3>
-          <p className="ref-static-eq">2x + 6 = 14</p>
+          <p className="ref-static-eq">x² − 5x + 6 = 0</p>
           <ol className="ref-static-steps">
             <li>
               <span>1</span>
-              <p>вычтем 6</p>
-              <strong>2x = 8</strong>
+              <p>разложим</p>
+              <strong>(x−2)(x−3)</strong>
             </li>
             <li>
               <span>2</span>
-              <p>разделим на 2</p>
-              <strong>x = 4</strong>
+              <p>найдём корни</p>
+              <strong>2 и 3</strong>
             </li>
           </ol>
           <p className="ref-static-answer">
             <Check size={14} />
-            Ответ: x = 4
+            Ответ: x = 2 и x = 3
           </p>
         </div>
       </div>
@@ -475,10 +475,10 @@ export default function ReferenceHero({ school = false }) {
           <p>
             {school ? (
               <>
-                Закрываем пробелы и готовимся к ОГЭ и ЕГЭ
-                <br className="ref-desktop-break" /> на уроках по 60 минут. Ментор
-                проверяет ДЗ
-                <br className="ref-desktop-break" /> и каждую неделю отчитывается
+                Готовим к ОГЭ и ЕГЭ и закрываем пробелы: урок 60 минут
+                <br className="ref-desktop-break" /> с преподавателем предмета.
+                Ментор проверяет ДЗ
+                <br className="ref-desktop-break" /> и каждую неделю пишет
                 родителям.
               </>
             ) : (
@@ -494,9 +494,9 @@ export default function ReferenceHero({ school = false }) {
           <div className="ref-actions">
             <a
               className="ref-primary"
-              href={school ? "#school-finder" : "#courses"}
+              href={school ? "#school-finder" : "#enroll"}
             >
-              {school ? "Найти свой предмет" : "Смотреть направления"}
+              {school ? "Найти свой предмет" : "Первое бесплатное занятие"}
               <ArrowUpRight size={20} />
             </a>
             <a

@@ -1036,8 +1036,12 @@
   position: relative;
   height: 269px;
   background: #f4f0e9;
+  color: #241c32;
   padding: 20px;
   overflow: hidden;
+  transition:
+    background 0.35s ease,
+    color 0.35s ease;
 }
 .web-demo-nav {
   display: flex;
@@ -1094,8 +1098,27 @@
     transform 0.6s;
 }
 .web-orb.changed {
-  background: linear-gradient(130deg, #d0ead3, #86ad97, #456c65);
-  transform: rotate(90deg);
+  background: linear-gradient(145deg, #ffd7a8, #ff8b6a 48%, #c45cff);
+  border-radius: 46% 54% 48% 52%;
+  transform: rotate(12deg);
+}
+.web-demo.themed {
+  background: #1b1430;
+  color: #f6f1ff;
+}
+.web-demo.themed .web-demo-nav span,
+.web-demo.themed .tiny-label {
+  color: #cbbbe8;
+}
+.web-demo.themed h3 {
+  color: #fff;
+}
+.web-demo.themed em {
+  color: #ffb089;
+}
+.web-demo.themed button {
+  background: #f4ecff;
+  color: #2a1848;
 }
 .projects-grid .web-demo,
 .projects-grid .code-demo {
