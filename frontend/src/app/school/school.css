@@ -996,6 +996,24 @@
 .school-site .enroll-form .form-phone a {
   color: #7b9261;
 }
+.school-site .enroll-form .program-label {
+  color: #879674;
+}
+.school-site .school-enroll-price {
+  margin: 0 0 18px;
+  padding: 15px 18px;
+  border: 1px solid #d5e6d4;
+  border-radius: 14px;
+  background: #f3f8f1;
+  color: #3f6644;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.school-site .school-enroll-price strong {
+  display: block;
+  font-size: 18px;
+  color: #2f5a38;
+}
 .school-site .form-success > span {
   background: #e3edda;
   color: #6b8d4e;

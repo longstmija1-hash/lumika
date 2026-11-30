@@ -312,7 +312,7 @@ export default function SchoolPage() {
             href="#school-enroll"
             onClick={() => setMenu(false)}
           >
-            Обсудить обучение
+            Первое бесплатное занятие
             <ArrowUpRight size={16} />
           </a>
           <button
@@ -780,8 +780,26 @@ export default function SchoolPage() {
               </div>
             ) : (
               <>
-                <h3>Знакомство с Люмикой</h3>
-                <p>Бесплатное знакомство на 20–30 минут.</p>
+                <h3>Запись на бесплатное занятие</h3>
+                <p>Бесплатно · 20–30 минут · без подготовки</p>
+                <label className="program-label" htmlFor="school-enroll-subject">
+                  Предмет
+                </label>
+                <select
+                  id="school-enroll-subject"
+                  value={subject}
+                  onChange={(e) => chooseSubject(e.target.value)}
+                >
+                  {subjects.map((item) => (
+                    <option key={item.name}>{item.name}</option>
+                  ))}
+                </select>
+                <div className="school-enroll-price" aria-live="polite">
+                  <strong>
+                    {money(selected.perLesson)} ₽ за занятие · {subject}
+                  </strong>
+                  {grade} класс · уроки по 60 минут · {goal}
+                </div>
                 <LeadForm
                   id="school-lead-form"
                   showTitle={false}
@@ -790,7 +808,7 @@ export default function SchoolPage() {
                     selectedProgram: program,
                     selectedTariff: packageLabel,
                   }}
-                  submitLabel="Обсудить обучение ↗"
+                  submitLabel="Записаться на бесплатное занятие ↗"
                   onSuccess={() => setSuccess(true)}
                 />
                 <p className="form-phone">

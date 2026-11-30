@@ -494,9 +494,9 @@ export default function ReferenceHero({ school = false }) {
           <div className="ref-actions">
             <a
               className="ref-primary"
-              href={school ? "#school-finder" : "#enroll"}
+              href={school ? "#school-enroll" : "#enroll"}
             >
-              {school ? "Найти свой предмет" : "Первое бесплатное занятие"}
+              Первое бесплатное занятие
               <ArrowUpRight size={20} />
             </a>
             <a
